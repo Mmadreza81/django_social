@@ -1,0 +1,70 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block title %}
+	detail
+{% endblock %}
+{% block context %}
+    {% if request.user.id == post.user.id %}
+    	<a href="{% url 'home:post_delete' post.id%}" class="btn btn-danger">Delete</a>
+        <a href="{% url 'home:post_update' post.id%}" class="btn btn-info">Update</a><br>
+    {% endif %}
+
+    <a href="{% url 'accounts:user_profile' post.user.id%}">{{ post.user.username }}</a>
+	<p>{{ post.body }}</p>
+    <h6>{{ post.updated|date:'Y-M-d'}}</h6><hr/>
+
+    {% if request.user.is_authenticated %}
+        {% if can_like %}
+            <a href="{% url 'home:post_like' post.id%}" class="btn btn-primary col-md-2">Like{{ post.like_count }}</a>
+        {% else %}
+            <a href="{% url 'home:post_like' post.id%}" class="btn btn-outline-primary col-md-2">Like{{ post.like_count }}</a>
+        {% endif %}
+    {% else %}
+        <a href="" class="{% if can_like %}disabled{% endif %} btn btn-primary col-md-2">Like{{ post.like_count }}</a>
+    {% endif %}
+    <button class="btn btn-success col-md-2" style="margin-left: 10px" onclick="toggleCommentForm()">ثبت نظر</button>
+    <div id="comment-form" style="display: none;margin-top: 10px;width: 350px">
+        <form action="" method="post" style="width: 350px">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input class="btn btn-secondary" {% if request.user.is_authenticated%} type="submit"{% else %} type="reset" {% endif %} value="Send">
+        </form>
+    </div><br>
+    <div style="padding: 10px;width: 100%">
+        <p>{% if  comments.count == 1%}
+            {{ comments.count }} comment<br>
+        {% elif comments.count > 1%}
+            {{ comments.count}} comments<br>
+        {% endif %}</p>
+        {% for comment in comments %}
+            <div class="card bg-dark text-white">
+                <p class="card-header">
+                    {{ comment.user }} | {{ comment.created|timesince }}</p>
+                <p class="card-body">{{ comment.body }}</p>
+                <a href="{% url 'comments:delete_comment' post.id comment.id%}" class="btn btn-danger" style="width: 75px;margin-left: 10px; margin-bottom: 5px;">Delete</a>
+
+                {% if request.user.is_authenticated %}
+                    <button class="btn btn-secondary" style="width: 70px;margin-left: 10px;" onclick="toggleReplyForm({{ comment.id }})">reply</button>
+                    <div id="reply-form-{{ comment.id }}" style="display: none;margin-top: 10px;">
+                        <form action="{% url 'comments:add_reply' post.id comment.id%}" method="post">
+                            {% csrf_token %}
+                            {{ reply_form.as_p }}
+                            <input class="btn btn-light" style="margin-left: 10px;" type="submit" value="send">
+                        </form>
+                    </div>
+                {% endif %}
+
+                {% with replies=comment.rcomments.all %}
+                    {% for reply in replies %}
+                        <p class="bg-primary p-3 m-2" style="border-radius: 10px">{{ reply.user }} <br/> {{ reply.body }}</p>
+                    {% endfor %}
+                {% endwith %}
+
+            </div><br>
+        {% empty %}
+            <P>No comment yet</P>
+        {% endfor %}
+    </div>
+
+    <script src="{% static 'home/js/detail.js' %}"></script>
+{% endblock %}

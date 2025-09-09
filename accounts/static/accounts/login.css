@@ -1,0 +1,93 @@
+*{
+    box-sizing: border-box;
+    font-family: "Tahoma", fantasy;
+}
+body{
+    background-color: #080710;
+    color: white;
+}
+.container{
+    width: 400px;
+    height: 520px;
+    margin-top: 100px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+}
+.circle1{
+    width: 120px;
+    height: 120px;
+    background-image: linear-gradient(#122b40, #1E88E5);
+    border-radius: 100px;
+    position: absolute;
+}
+.circle2{
+    width: 120px;
+    height: 120px;
+    background-image: linear-gradient(to right, orangered, orange);
+    border-radius: 100px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+.login{
+    width: 300px;
+    height: 400px;
+    background-color: rgba(255,255,255,0.05);
+    position: absolute;
+    top: 60px;
+    left: 60px;
+    border: rgba(255,255,255,0.05) solid 1px;
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+}
+.login-tite{
+    text-align: center;
+    margin-top: 40px;
+}
+.fields{
+    margin-top: 40px;
+    font-family: inherit;
+}
+.input{
+    height: 40px;
+    width: 90%;
+    margin-left: 16px;
+    background-color: rgba(255,255,255, 0.1);
+    border-radius: 4px;
+    border: rgba(255,255,255, 0.05) solid 1px;
+    padding-left: 10px;
+    color: darkgray;
+    box-shadow: none;
+    font-weight: 300;
+    font-family: inherit;
+    outline: none;
+}
+.input::placeholder{
+    color: #e5e5e5;
+}
+.label{
+    margin-left: 16px;
+    font-family: inherit;
+}
+.aa{
+    margin-bottom: 8px;
+}
+.login_btn{
+    width: 90%;
+    height: 40px;
+    background-color: white;
+    margin-top: 50px;
+    margin-left: 16px;
+    border-radius: 4px;
+    text-align: center;
+    padding-bottom: 5px;
+    transition: background-color 200ms ease-in 20ms;
+    border: white solid 1px;
+}
+.login_btn:hover{
+    background-color: gray;
+    color: white;
+    border: gray solid 1px;
+}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}
+	Profile
+{% endblock %}
+{% block extra_js %}
+	<script>
+        const csrftoken = document.cookie
+            .split(', ')
+            .find(row => row.startsWith('csrftoken='))
+            ?.split('=')[1];
+    </script>
+{% endblock %}
+{% block context %}
+    <div class="card">
+        {% if profile %}
+            <div style="display: flex">
+                <img class="card-body" src="{{ image_url }}" alt="profile picture" width="10" style="border-radius: 50%">
+                <h2 class="card-body">{{ user.username }}</h2>
+            </div>
+            {% if profile.full_name is not None %}
+            <p class="card-body">{{ profile.full_name }}</p>
+            {% endif %}
+            {% if profile.age is not 0 and profile.age is not None %}
+            <p class="card-body">{{ profile.age }}</p>
+            {% endif %}
+            {% if profile.bio is not None %}
+            <p class="card-body">{{ profile.bio }}</p>
+            {% endif %}
+
+        {% else %}
+            <h2 class="card-body">{{ user.username }}</h2>
+
+        {% endif %}
+        {% if request.user.id == user.id %}
+        	<a href="{% url 'home:post_create' %}" class="btn btn-primary">Create</a>
+            <a href="{% url 'accounts:edit_user' %}" class="btn btn-info">Edit profile</a>
+        {% endif %}
+        {% if request.user.id != user.id and not is_following%}
+            <a href="{% url 'accounts:user_follow' user.id%}" class="btn btn-dark follow-btn" data-action="follow">Follow</a>
+        {% elif request.user.id != user.id and is_following%}
+            <a href="{% url 'accounts:user_unfollow' user.id%}" class="btn btn-outline-dark follow-btn" data-action="unfollow">Unfollow</a>
+        {% endif %}
+    </div>
+    <div class="card" style="margin-top: 10px;">
+        {% for post in posts %}
+        	<a href="{{ post.get_absolute_url }}" class="card-body">{{ post.body|truncatewords:5 }}</a>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,114 @@
+*{
+    box-sizing: border-box;
+    font-family: "Tahoma", fantasy;
+}
+
+Body {
+    Background: radial-gradient(circle at 20% 20%, #0f2027, #203a43, #2c5364);
+    height: 820px;
+    color: white;
+}
+.container{
+    width: 400px;
+    height: 520px;
+    margin-top: 15px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+}
+.login{
+    Width: 380px;
+    Padding: 40px 30px;
+    Border-radius: 12px;
+    Position: absolute;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    backdrop-filter: blur(12px);
+}
+
+/* circles */
+.circle1 {
+    Width: 140px;
+    Height: 140px;
+    Background: linear-gradient(135deg, #005CFF, #00C6FF);
+    Border-radius: 50%;
+    Position: absolute;
+    top: -10px;
+    left: -60px;
+    Box-shadow: 0 0 60px #005CFF;
+    z-index: -1;
+}
+
+.circle2 {
+    Width: 180px;
+    Height: 180px;
+    Background: linear-gradient(135deg, #FF7E5F, #FFB88C);
+    Border-radius: 50%;
+    Position: absolute;
+    Bottom: -300px;
+    Right: -70px;
+    Box-shadow: 0 0 60px #FF7E5F;
+    z-index: -1;
+}
+
+.login-title {
+    Text-align: center;
+    Margin-bottom: 25px;
+    Font-size: 22px;
+    Font-weight: bold;
+}
+
+/* fields */
+.fields {
+    margin-top: 40px;
+    font-family: inherit;
+}
+
+.label {
+    Display: block;
+    Margin-bottom: 6px;
+    Font-size: 14px;
+    Color: #ddd;
+}
+
+.input{
+    height: 40px;
+    width: 90%;
+    margin-left: 16px;
+    background-color: rgba(255,255,255, 0.1);
+    border-radius: 4px;
+    border: rgba(255,255,255, 0.05) solid 1px;
+    padding-left: 10px;
+    color: darkgray;
+    box-shadow: none;
+    font-weight: 300;
+    font-family: inherit;
+    outline: none;
+}
+
+Input:focus {
+    Background: rgba(255, 255, 255, 0.25);
+    Box-shadow: 0 0 8px #00C6FF;
+}
+
+/* button */
+.login_btn {
+    Width: 100%;
+    Padding: 12px;
+    Margin-top: 15px;
+    Border: none;
+    Border-radius: 6px;
+    Font-size: 16px;
+    Font-weight: bold;
+    Cursor: pointer;
+    Color: #fff;
+    Background: linear-gradient(135deg, #00C6FF, #0072FF);
+    Box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+    Transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login_btn:hover {
+    Transform: translateY(-2px);
+    Box-shadow: 0 6px 20px rgba(0, 114, 255, 0.6);
+}
